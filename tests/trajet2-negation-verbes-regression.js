@@ -155,8 +155,25 @@ const verbWrong="Non, je n’habites plus à Bruxelles.";
 assert.match(hint(brussels,verbWrong,engine.grade(brussels,verbWrong)).nl,/vervoeging/);
 const senseWrong="Non, je n’habite jamais à Bruxelles.";
 assert.match(hint(brussels,senseWrong,engine.grade(brussels,senseWrong)).nl,/betekenis/);
-assert.match(home,/app\.js\?v=20261127-negation-verbes-1-error-answers-1-review-2/);
-assert.match(teacher,/exercise-variants\.json\?v=20261127-negation-verbes-1-review-2/);
+assert.match(home,/app\.js\?v=20261127-negation-verbes-1-error-answers-1-review-2-reports-3/);
+assert.match(teacher,/exercise-variants\.json\?v=20261127-negation-verbes-1-review-2-reports-3/);
+
+for (const [suffix,answer,correct] of [
+  ["MIX-003","Non, je n'aime pas de coca",false],
+  ["MIX-003","Non, je n'aime pas du coca.",false],
+  ["MIX-003","Non, je n'aime pas le cola.",true],
+  ["ART-001","Il n'a pas de soeur.",true],
+  ["ART-001","Il n'a pas une soeur",false],
+  ["ETRE-001","Non ce n'est pas de prof sympa.",false],
+  ["ETRE-001","Non ce n'est pas un prof sympa",true],
+  ["ETRE-001","Non, ce n'est pas un professeur sympa.",true]
+]) {
+  const q=engine.compileVariant(variants.find(v=>v.id==="T2-GRAM-"+suffix),course);
+  assert.equal(engine.grade(q,answer).correct,correct,answer);
+}
+const cola=engine.compileVariant(variants.find(v=>v.id==="T2-GRAM-MIX-003"),course);
+assert.match(hint(cola,"Non, je n'aime pas de coca",engine.grade(cola,"Non, je n'aime pas de coca")).nl,/Na aimer/);
+assert.ok(app.includes('placeholder="Bijvoorbeeld: in mijn boek staat…"></textarea>'));
 
 const article=variants.find(v=>v.id==="T2-GRAM-ART-009");
 const articleQ=engine.compileVariant(article,course);
