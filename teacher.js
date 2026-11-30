@@ -520,7 +520,7 @@
       }).sort(function (a, b) { return b.count - a.count || a.name.localeCompare(b.name, "nl"); });
       return {
         itemId: group.itemId, itemVariant: group.itemVariant, prompt: group.sample.prompt || info.title,
-        answer: info.answer, path: info.path, attempts: group.attempts,
+        answer: asArray(group.sample.correct_answers).length ? asArray(group.sample.correct_answers).map(String).join(" / ") : info.answer, path: info.path, attempts: group.attempts,
         wrong: group.wrong, wrongPercentage: percentage(group.wrong, group.attempts),
         students: group.students.size, wrongStudents: group.wrongStudents.size,
         rounds: Array.from(group.rounds).sort(function (a,b) { return a-b; }).join(", "),
