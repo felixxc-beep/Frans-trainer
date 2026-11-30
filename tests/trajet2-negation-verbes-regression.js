@@ -137,6 +137,27 @@ assert.match(earlierQuestions[0].prompt,/ — /,
 
 const hint=new Function(body("function trajet2NegationHint(","\nfunction nearCorrectHint(")+
   "\nreturn trajet2NegationHint;")();
+// All model answers and intentional alternatives must grade correctly.
+for (const variant of variants.filter(v=>v.scoring==="single")) {
+  const q=engine.compileVariant(variant,course);
+  for (const answer of variant.accepted_answers) assert.equal(engine.grade(q,answer).correct,true,variant.id+" "+answer);
+}
+const brussels=engine.compileVariant(variants.find(v=>v.id==="T2-GRAM-MIX-001"),course);
+for (const answer of ["n’habite plus à Bruxelles","Non, je n’habite plus à Bruxelles.","Non, je n'habite plus Bruxelles.","je n’habite plus Bruxelles"]) {
+  assert.equal(engine.grade(brussels,answer).correct,true,answer);
+}
+for (const answer of ["je n’habite pas à Bruxelles","je habite plus à Bruxelles","je n’habites plus à Bruxelles","je n’habite plus en Bruxelles"]) {
+  assert.equal(engine.grade(brussels,answer).correct,false,answer);
+}
+const prepWrong="Non, je n’habite plus en Bruxelles.";
+assert.match(hint(brussels,prepWrong,engine.grade(brussels,prepWrong)).nl,/ontkenning is juist opgebouwd/);
+const verbWrong="Non, je n’habites plus à Bruxelles.";
+assert.match(hint(brussels,verbWrong,engine.grade(brussels,verbWrong)).nl,/vervoeging/);
+const senseWrong="Non, je n’habite jamais à Bruxelles.";
+assert.match(hint(brussels,senseWrong,engine.grade(brussels,senseWrong)).nl,/betekenis/);
+assert.match(home,/app\.js\?v=20261127-negation-verbes-1-error-answers-1-review-2/);
+assert.match(teacher,/exercise-variants\.json\?v=20261127-negation-verbes-1-review-2/);
+
 const article=variants.find(v=>v.id==="T2-GRAM-ART-009");
 const articleQ=engine.compileVariant(article,course);
 const articleWrong=engine.grade(articleQ,["des","des"]);
