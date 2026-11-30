@@ -219,7 +219,13 @@
         }; }) };
     }
     const correct = (!question.requiresQuestionMark || /\?\s*$/.test(String(response))) && answers(question.answers).some(function (answer) {
-      return normalizeAnswer(answer) === normalizeAnswer(response);
+      const normalizedModel = normalizeAnswer(answer);
+      const normalizedResponse = normalizeAnswer(response);
+      if (normalizedModel === normalizedResponse) return true;
+      // The ligature is not a negation learning objective. Keep spelling tasks strict.
+      if (/^T2-GRAM-/.test(question.variantId) && question.variantKind === "grammar")
+        return normalizedModel.replace(/œ/g,"oe") === normalizedResponse.replace(/œ/g,"oe");
+      return false;
     });
     const valueCorrect = correct || question.variantKind === "number" && question.numberValueFormattingTolerance === true &&
       answers(question.answers).some(function (answer) {
