@@ -7,7 +7,7 @@
     classes: "id,name,is_active,created_at",
     students: "id,class_id,display_name,is_active,created_at",
     practice_sessions: "id,student_id,client_session_id,assignment_id,assignment_round_number,trajectory,top_category,lesson,block,subsection,exercise_key,mode,question_count,attempt_count,correct_count,incorrect_count,active_duration_seconds,started_at,finished_at",
-    practice_attempts: "id,session_id,student_id,item_id,equivalent_item_ids,item_variant,item_type,trajectory,top_category,lesson,block,subsection,exercise_key,mode,correct_answers,was_correct,attempt_number,created_at"
+    practice_attempts: "id,session_id,student_id,item_id,equivalent_item_ids,item_variant,item_type,trajectory,top_category,lesson,block,subsection,exercise_key,mode,prompt,correct_answers,submitted_answer,was_correct,attempt_number,created_at"
   });
   const MANAGEMENT_COLUMNS = Object.freeze({
     classes: "id,name,class_code,is_active,created_at,updated_at",
@@ -495,7 +495,7 @@
       if (!groups[key]) groups[key] = {
         itemId: attempt.item_id, itemVariant: variant, attempts: 0, wrong: 0,
         students: new Set(), wrongStudents: new Set(), rounds: new Set(),
-        wrongCounts: new Map(), sample: attempt
+        wrongCounts: new Map(), wrongAnswers: new Map(), missingAnswers: 0, sample: attempt
       };
       const group = groups[key];
       group.attempts += 1;
@@ -505,6 +505,10 @@
         group.wrong += 1;
         group.wrongStudents.add(attempt.student_id);
         group.wrongCounts.set(attempt.student_id, (group.wrongCounts.get(attempt.student_id) || 0) + 1);
+        if (typeof attempt.submitted_answer === "string" && attempt.submitted_answer.length) {
+          const answer = attempt.submitted_answer;
+          group.wrongAnswers.set(answer, (group.wrongAnswers.get(answer) || 0) + 1);
+        } else group.missingAnswers += 1;
       }
       if (new Date(attempt.created_at || 0).getTime() > new Date(group.sample.created_at || 0).getTime()) group.sample = attempt;
     });
@@ -515,12 +519,14 @@
         return { name: studentById.get(entry[0]) || "Onbekende leerling", count: entry[1] };
       }).sort(function (a, b) { return b.count - a.count || a.name.localeCompare(b.name, "nl"); });
       return {
-        itemId: group.itemId, itemVariant: group.itemVariant, prompt: info.title,
+        itemId: group.itemId, itemVariant: group.itemVariant, prompt: group.sample.prompt || info.title,
         answer: info.answer, path: info.path, attempts: group.attempts,
         wrong: group.wrong, wrongPercentage: percentage(group.wrong, group.attempts),
         students: group.students.size, wrongStudents: group.wrongStudents.size,
         rounds: Array.from(group.rounds).sort(function (a,b) { return a-b; }).join(", "),
-        affected: affected
+        affected: affected,
+        wrongAnswers: Array.from(group.wrongAnswers.entries()).sort(function (a,b) { return b[1]-a[1] || a[0].localeCompare(b[0],"nl"); }),
+        missingAnswers: group.missingAnswers
       };
     }).filter(function (row) { return row.wrong > 0; })
       .sort(function (left, right) {
@@ -533,7 +539,8 @@
           row.attempts, row.wrong, row.wrongPercentage + "%", row.students,
           row.wrongStudents, row.rounds,
           row.affected.map(function (entry) { return entry.name + " (" + entry.count + "×)"; }).join(", "),
-          row.affected.length ? row.affected[0].name + " (" + row.affected[0].count + "×)" : ""];
+          row.affected.length ? row.affected[0].name + " (" + row.affected[0].count + "×)" : "",
+          row.wrongAnswers.map(function (entry) { return JSON.stringify(entry[0]) + " (" + entry[1] + "×)"; }).join(" | "), row.missingAnswers];
       });
   }
 
@@ -2802,8 +2809,8 @@
         await ensureAnalyticsData();
         const rows = taskErrorAnalysisRows(task, state.raw, state.courseIndex);
         downloadCsv("foutenanalyse-" + safeFilename(task.title) + ".csv",
-          ["Taak", "Onderdeel", "Oefening / prompt", "Correct antwoord", "Leerdoel-ID", "Variant", "Pogingen", "Foute pogingen", "Foutpercentage", "Leerlingen geprobeerd", "Leerlingen met fout", "Ronde(s)", "Leerlingen met fouten (aantal)", "Meest getroffen leerling"],
-          rows.length ? rows : [[task.title, "", "Nog geen foute pogingen geregistreerd", "", "", "", 0, 0, "0%", 0, 0, "", "", ""]]);
+          ["Taak", "Onderdeel", "Oefening / prompt", "Correct antwoord", "Leerdoel-ID", "Variant", "Pogingen", "Foute pogingen", "Foutpercentage", "Leerlingen geprobeerd", "Leerlingen met fout", "Ronde(s)", "Leerlingen met fouten (aantal)", "Meest getroffen leerling", "Foute antwoorden van leerlingen (aantal)", "Foute pogingen zonder bewaard antwoord"],
+          rows.length ? rows : [[task.title, "", "Nog geen foute pogingen geregistreerd", "", "", "", 0, 0, "0%", 0, 0, "", "", "", "", 0]]);
       } catch (error) {
         state.tasks.message = "Foutenanalyse kon niet worden geladen. Probeer opnieuw.";
         renderCurrent();
