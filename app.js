@@ -3785,6 +3785,21 @@ function instructionFrench(instruction) {
     "Schrijf een volledige vraag": "Écris une question complète",
     "Schrijf de volledige vraag in de gevraagde vorm": "Écris la question complète dans la forme demandée"
   };
+  if (value === "Schrijf het ontbrekende Franse deel of de volledige antwoordzin. Kies de ontkenning volgens de betekenis.")
+    return "Écris la partie manquante ou la réponse complète. Choisis la négation selon le sens.";
+  if (value === "Vul de juiste ontkenning in op basis van de betekenis")
+    return "Complète avec la négation qui correspond au sens.";
+  if (value.startsWith("Schrijf de volledige antwoordzin of alleen het ontbrekende deel. Gebruik "))
+    return value.replace("Schrijf de volledige antwoordzin of alleen het ontbrekende deel. Gebruik ", "Écris la réponse complète ou la partie manquante. Utilise ");
+  if (value.startsWith("Vul de twee ontbrekende ontkenningswoorden in: "))
+    return value.replace("Vul de twee ontbrekende ontkenningswoorden in: ", "Complète avec les deux mots de la négation : ");
+  if (value.startsWith("Vul beide lidwoorden in: vóór en na de ontkenning."))
+    return "Complète les deux articles : avant et après la négation. Utilise un article " +
+      (value.includes("een onbepaald") ? "indéfini" : "défini") + " dans la phrase affirmative.";
+  if (value === "Maak de volledige zin ontkennend met ne ... pas. Let op het lidwoord.")
+    return "Mets toute la phrase à la forme négative avec ne ... pas. Fais attention à l’article.";
+  if (value === "Maak de volledige zin ontkennend met ne ... pas. Let op de klinker na de.")
+    return "Mets toute la phrase à la forme négative avec ne ... pas. Fais attention à la voyelle après de.";
   if (grammarInstructions[value]) return grammarInstructions[value];
   if (value.indexOf("Kies de grammaticale vorm") === 0) return value.replace("Kies de grammaticale vorm", "Choisis la forme grammaticale");
   if (value === "Vul de zin aan") return "Complète la phrase";
