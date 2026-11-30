@@ -6801,7 +6801,8 @@
       "source_line": 1666,
       "instruction": "Maak de volledige zin ontkennend met ne ... pas. Let op het lidwoord.",
       "accepted_answers": [
-        "Il n’a pas de sœur."
+        "Il n’a pas de sœur.",
+        "Il n’a pas de soeur."
       ],
       "targets": [
         "uf1-item-000279"
@@ -7049,7 +7050,14 @@
       "source_line": 1692,
       "instruction": "Maak de zin ontkennend met ne ... pas",
       "accepted_answers": [
-        "Ce n’est pas un professeur sympa."
+        "Ce n’est pas un professeur sympa.",
+        "Non, ce n’est pas un professeur sympa.",
+        "Non ce n’est pas un professeur sympa.",
+        "Ce n’est pas un prof sympa.",
+        "Non, ce n’est pas un prof sympa.",
+        "Non ce n’est pas un prof sympa.",
+        "Non,ce n’est pas un professeur sympa.",
+        "Non,ce n’est pas un prof sympa."
       ],
       "targets": [
         "uf1-item-000280"
@@ -7065,7 +7073,10 @@
       "source_line": 1693,
       "instruction": "Maak de zin ontkennend met ne ... pas",
       "accepted_answers": [
-        "Ce n’est pas une copine de Lola."
+        "Ce n’est pas une copine de Lola.",
+        "Non, ce n’est pas une copine de Lola.",
+        "Non ce n’est pas une copine de Lola.",
+        "Non,ce n’est pas une copine de Lola."
       ],
       "targets": [
         "uf1-item-000280"
@@ -7081,7 +7092,10 @@
       "source_line": 1694,
       "instruction": "Maak de zin ontkennend met ne ... pas",
       "accepted_answers": [
-        "Ce n’est pas un enfant unique."
+        "Ce n’est pas un enfant unique.",
+        "Non, ce n’est pas un enfant unique.",
+        "Non ce n’est pas un enfant unique.",
+        "Non,ce n’est pas un enfant unique."
       ],
       "targets": [
         "uf1-item-000280"
@@ -7097,7 +7111,10 @@
       "source_line": 1695,
       "instruction": "Maak de zin ontkennend met ne ... pas",
       "accepted_answers": [
-        "Ce n’est pas une Française."
+        "Ce n’est pas une Française.",
+        "Non, ce n’est pas une Française.",
+        "Non ce n’est pas une Française.",
+        "Non,ce n’est pas une Française."
       ],
       "targets": [
         "uf1-item-000280"
@@ -7295,7 +7312,8 @@
       "accepted_answers": [
         "Non, je ne mens jamais.",
         "je ne mens jamais.",
-        "Non je ne mens jamais."
+        "Non je ne mens jamais.",
+        "Non,je ne mens jamais."
       ],
       "targets": [
         "uf1-item-000278"
@@ -7314,7 +7332,8 @@
         "Non, nous ne sortons jamais.",
         "nous ne sortons jamais.",
         "Non nous ne sortons jamais.",
-        "ne sortons jamais."
+        "ne sortons jamais.",
+        "Non,nous ne sortons jamais."
       ],
       "targets": [
         "uf1-item-000278"
@@ -7335,7 +7354,9 @@
         "Non Lucas ne joue jamais au basket.",
         "Non, il ne joue jamais au basket.",
         "Il ne joue jamais au basket.",
-        "Non il ne joue jamais au basket."
+        "Non il ne joue jamais au basket.",
+        "Non,Lucas ne joue jamais au basket.",
+        "Non,il ne joue jamais au basket."
       ],
       "targets": [
         "uf1-item-000278"
@@ -7358,7 +7379,9 @@
         "n’habite plus Bruxelles",
         "je n’habite plus Bruxelles",
         "Non, je n’habite plus Bruxelles",
-        "Non je n’habite plus Bruxelles"
+        "Non je n’habite plus Bruxelles",
+        "Non,je n’habite plus à Bruxelles",
+        "Non,je n’habite plus Bruxelles"
       ],
       "targets": [
         "uf1-item-000277"
@@ -7377,7 +7400,8 @@
         "ne joue jamais au foot",
         "je ne joue jamais au foot",
         "Non, je ne joue jamais au foot",
-        "Non je ne joue jamais au foot"
+        "Non je ne joue jamais au foot",
+        "Non,je ne joue jamais au foot"
       ],
       "targets": [
         "uf1-item-000278"
@@ -7396,7 +7420,13 @@
         "n’aime pas le coca",
         "je n’aime pas le coca",
         "Non, je n’aime pas le coca",
-        "Non je n’aime pas le coca"
+        "Non je n’aime pas le coca",
+        "n’aime pas le cola",
+        "je n’aime pas le cola",
+        "Non, je n’aime pas le cola",
+        "Non je n’aime pas le cola",
+        "Non,je n’aime pas le coca",
+        "Non,je n’aime pas le cola"
       ],
       "targets": [
         "uf1-item-000276"
@@ -7415,7 +7445,13 @@
         "n’a plus de sœur à la maison",
         "elle n’a plus de sœur à la maison",
         "Non, elle n’a plus de sœur à la maison",
-        "Non elle n’a plus de sœur à la maison"
+        "Non elle n’a plus de sœur à la maison",
+        "n’a plus de soeur à la maison",
+        "elle n’a plus de soeur à la maison",
+        "Non, elle n’a plus de soeur à la maison",
+        "Non elle n’a plus de soeur à la maison",
+        "Non,elle n’a plus de sœur à la maison",
+        "Non,elle n’a plus de soeur à la maison"
       ],
       "targets": [
         "uf1-item-000277"
@@ -7434,7 +7470,8 @@
         "ne mangent jamais de pommes",
         "ils ne mangent jamais de pommes",
         "Non, ils ne mangent jamais de pommes",
-        "Non ils ne mangent jamais de pommes"
+        "Non ils ne mangent jamais de pommes",
+        "Non,ils ne mangent jamais de pommes"
       ],
       "targets": [
         "uf1-item-000278"
@@ -7452,7 +7489,8 @@
       "accepted_answers": [
         "ce n’est pas un garçon paresseux",
         "Non, ce n’est pas un garçon paresseux",
-        "Non ce n’est pas un garçon paresseux"
+        "Non ce n’est pas un garçon paresseux",
+        "Non,ce n’est pas un garçon paresseux"
       ],
       "targets": [
         "uf1-item-000276"
@@ -8110,7 +8148,9 @@
         "Non je n’habite plus à Liège.",
         "Non, je n’habite plus Liège.",
         "je n’habite plus Liège.",
-        "Non je n’habite plus Liège."
+        "Non je n’habite plus Liège.",
+        "Non,je n’habite plus à Liège.",
+        "Non,je n’habite plus Liège."
       ],
       "targets": [
         "uf1-item-000277"
@@ -8128,7 +8168,8 @@
       "accepted_answers": [
         "Non, je ne joue plus au foot.",
         "je ne joue plus au foot.",
-        "Non je ne joue plus au foot."
+        "Non je ne joue plus au foot.",
+        "Non,je ne joue plus au foot."
       ],
       "targets": [
         "uf1-item-000277"
@@ -8146,7 +8187,8 @@
       "accepted_answers": [
         "Non, elle ne sort plus avec ses amis.",
         "elle ne sort plus avec ses amis.",
-        "Non elle ne sort plus avec ses amis."
+        "Non elle ne sort plus avec ses amis.",
+        "Non,elle ne sort plus avec ses amis."
       ],
       "targets": [
         "uf1-item-000277"
