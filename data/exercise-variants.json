@@ -6925,9 +6925,9 @@
       "trajectory": "Trajet 2",
       "kind": "grammar",
       "scoring": "multi_gap",
-      "prompt": "Elle mange ___ frites. → Elle ne mange pas ___ frites.",
+      "prompt": "Elle mange ___ frites. → Elle ne mange pas ___ frites.\n(Ze eet frieten, geen specifieke portie. → Ze eet geen frieten.)",
       "source_line": 1679,
-      "instruction": "Vul beide lidwoorden in: vóór en na de ontkenning.",
+      "instruction": "Vul beide lidwoorden in: vóór en na de ontkenning. Gebruik een onbepaald lidwoord in de bevestigende zin.",
       "gaps": [
         {
           "id": "gap-1",
@@ -6955,9 +6955,9 @@
       "trajectory": "Trajet 2",
       "kind": "grammar",
       "scoring": "multi_gap",
-      "prompt": "Elle aime ___ frites. → Elle n’aime pas ___ frites.",
+      "prompt": "Elle aime ___ frites. → Elle n’aime pas ___ frites.\n(Ze houdt van frieten in het algemeen. → Ze houdt niet van frieten.)",
       "source_line": 1680,
-      "instruction": "Vul beide lidwoorden in: vóór en na de ontkenning.",
+      "instruction": "Vul beide lidwoorden in: vóór en na de ontkenning. Gebruik een bepaald lidwoord in de bevestigende zin.",
       "gaps": [
         {
           "id": "gap-1",
@@ -6985,9 +6985,9 @@
       "trajectory": "Trajet 2",
       "kind": "grammar",
       "scoring": "multi_gap",
-      "prompt": "Il a ___ frère. → Il n’a plus ___ frère.",
+      "prompt": "Il a ___ frère. → Il n’a plus ___ frère.\n(Hij heeft een broer. → Hij heeft geen broer meer.)",
       "source_line": 1681,
-      "instruction": "Vul beide lidwoorden in: vóór en na de ontkenning.",
+      "instruction": "Vul beide lidwoorden in: vóór en na de ontkenning. Gebruik een onbepaald lidwoord in de bevestigende zin.",
       "gaps": [
         {
           "id": "gap-1",
@@ -7015,9 +7015,9 @@
       "trajectory": "Trajet 2",
       "kind": "grammar",
       "scoring": "multi_gap",
-      "prompt": "Nous avons ___ cousins. → Nous n’avons jamais ___ cousins à la maison.",
+      "prompt": "Nous avons ___ cousins à la maison. → Nous n’avons jamais ___ cousins à la maison.\n(We hebben neven thuis. → We hebben nooit neven thuis.)",
       "source_line": 1682,
-      "instruction": "Vul beide lidwoorden in: vóór en na de ontkenning.",
+      "instruction": "Vul beide lidwoorden in: vóór en na de ontkenning. Gebruik een onbepaald lidwoord in de bevestigende zin.",
       "gaps": [
         {
           "id": "gap-1",
@@ -7111,7 +7111,7 @@
       "scoring": "multi_gap",
       "prompt": "Je joue souvent au foot. → Je ___ joue ___ au foot.",
       "source_line": 1633,
-      "instruction": "Maak de zin ontkennend met ne ... jamais",
+      "instruction": "Vul de twee ontbrekende ontkenningswoorden in: ne ... jamais.",
       "gaps": [
         {
           "id": "gap-1",
@@ -7141,7 +7141,7 @@
       "scoring": "multi_gap",
       "prompt": "Tu mens parfois. → Tu ___ mens ___.",
       "source_line": 1634,
-      "instruction": "Maak de zin ontkennend met ne ... jamais",
+      "instruction": "Vul de twee ontbrekende ontkenningswoorden in: ne ... jamais.",
       "gaps": [
         {
           "id": "gap-1",
@@ -7171,7 +7171,7 @@
       "scoring": "multi_gap",
       "prompt": "Il sort souvent. → Il ___ sort ___.",
       "source_line": 1635,
-      "instruction": "Maak de zin ontkennend met ne ... jamais",
+      "instruction": "Vul de twee ontbrekende ontkenningswoorden in: ne ... jamais.",
       "gaps": [
         {
           "id": "gap-1",
@@ -7201,7 +7201,7 @@
       "scoring": "multi_gap",
       "prompt": "Elle regarde parfois la télé. → Elle ___ regarde ___ la télé.",
       "source_line": 1636,
-      "instruction": "Maak de zin ontkennend met ne ... jamais",
+      "instruction": "Vul de twee ontbrekende ontkenningswoorden in: ne ... jamais.",
       "gaps": [
         {
           "id": "gap-1",
@@ -7231,7 +7231,7 @@
       "scoring": "multi_gap",
       "prompt": "Nous dormons parfois ici. → Nous ___ dormons ___ ici.",
       "source_line": 1637,
-      "instruction": "Maak de zin ontkennend met ne ... jamais",
+      "instruction": "Vul de twee ontbrekende ontkenningswoorden in: ne ... jamais.",
       "gaps": [
         {
           "id": "gap-1",
@@ -7261,7 +7261,7 @@
       "scoring": "multi_gap",
       "prompt": "Ils jouent souvent à des jeux vidéo. → Ils ___ jouent ___ à des jeux vidéo.",
       "source_line": 1638,
-      "instruction": "Maak de zin ontkennend met ne ... jamais",
+      "instruction": "Vul de twee ontbrekende ontkenningswoorden in: ne ... jamais.",
       "gaps": [
         {
           "id": "gap-1",
@@ -7291,9 +7291,11 @@
       "scoring": "single",
       "prompt": "— Tu mens parfois ? — Non, ...",
       "source_line": 1643,
-      "instruction": "Maak de zin ontkennend met ne ... jamais",
+      "instruction": "Schrijf de volledige antwoordzin of alleen het ontbrekende deel. Gebruik ne ... jamais.",
       "accepted_answers": [
-        "Non, je ne mens jamais."
+        "Non, je ne mens jamais.",
+        "je ne mens jamais.",
+        "Non je ne mens jamais."
       ],
       "targets": [
         "uf1-item-000278"
@@ -7307,9 +7309,12 @@
       "scoring": "single",
       "prompt": "— Vous deux, vous sortez souvent ? — Non, nous ...",
       "source_line": 1644,
-      "instruction": "Maak de zin ontkennend met ne ... jamais",
+      "instruction": "Schrijf de volledige antwoordzin of alleen het ontbrekende deel. Gebruik ne ... jamais.",
       "accepted_answers": [
-        "Non, nous ne sortons jamais."
+        "Non, nous ne sortons jamais.",
+        "nous ne sortons jamais.",
+        "Non nous ne sortons jamais.",
+        "ne sortons jamais."
       ],
       "targets": [
         "uf1-item-000278"
@@ -7323,9 +7328,14 @@
       "scoring": "single",
       "prompt": "— Lucas joue parfois au basket ? — Non, ...",
       "source_line": 1645,
-      "instruction": "Maak de zin ontkennend met ne ... jamais",
+      "instruction": "Schrijf de volledige antwoordzin of alleen het ontbrekende deel. Gebruik ne ... jamais.",
       "accepted_answers": [
-        "Non, Lucas ne joue jamais au basket."
+        "Non, Lucas ne joue jamais au basket.",
+        "Lucas ne joue jamais au basket.",
+        "Non Lucas ne joue jamais au basket.",
+        "Non, il ne joue jamais au basket.",
+        "Il ne joue jamais au basket.",
+        "Non il ne joue jamais au basket."
       ],
       "targets": [
         "uf1-item-000278"
@@ -7339,9 +7349,16 @@
       "scoring": "single",
       "prompt": "Tu habites encore à Bruxelles ? (Nee, ik woon niet meer in Brussel.) → Non, je ...",
       "source_line": 1708,
-      "instruction": "Schrijf het ontbrekende Franse deel. Kies de ontkenning volgens de betekenis.",
+      "instruction": "Schrijf het ontbrekende Franse deel of de volledige antwoordzin. Kies de ontkenning volgens de betekenis.",
       "accepted_answers": [
-        "n’habite plus à Bruxelles"
+        "n’habite plus à Bruxelles",
+        "je n’habite plus à Bruxelles",
+        "Non, je n’habite plus à Bruxelles",
+        "Non je n’habite plus à Bruxelles",
+        "n’habite plus Bruxelles",
+        "je n’habite plus Bruxelles",
+        "Non, je n’habite plus Bruxelles",
+        "Non je n’habite plus Bruxelles"
       ],
       "targets": [
         "uf1-item-000277"
@@ -7355,9 +7372,12 @@
       "scoring": "single",
       "prompt": "Tu joues souvent au foot ? (Nee, ik speel nooit voetbal.) → Non, je ...",
       "source_line": 1709,
-      "instruction": "Schrijf het ontbrekende Franse deel. Kies de ontkenning volgens de betekenis.",
+      "instruction": "Schrijf het ontbrekende Franse deel of de volledige antwoordzin. Kies de ontkenning volgens de betekenis.",
       "accepted_answers": [
-        "ne joue jamais au foot"
+        "ne joue jamais au foot",
+        "je ne joue jamais au foot",
+        "Non, je ne joue jamais au foot",
+        "Non je ne joue jamais au foot"
       ],
       "targets": [
         "uf1-item-000278"
@@ -7371,9 +7391,12 @@
       "scoring": "single",
       "prompt": "Tu aimes le coca ? (Nee, ik hou niet van cola.) → Non, je ...",
       "source_line": 1710,
-      "instruction": "Schrijf het ontbrekende Franse deel. Kies de ontkenning volgens de betekenis.",
+      "instruction": "Schrijf het ontbrekende Franse deel of de volledige antwoordzin. Kies de ontkenning volgens de betekenis.",
       "accepted_answers": [
-        "n’aime pas le coca"
+        "n’aime pas le coca",
+        "je n’aime pas le coca",
+        "Non, je n’aime pas le coca",
+        "Non je n’aime pas le coca"
       ],
       "targets": [
         "uf1-item-000276"
@@ -7387,9 +7410,12 @@
       "scoring": "single",
       "prompt": "Elle a encore une sœur à la maison ? (Nee, ze heeft geen zus meer in huis.) → Non, elle ...",
       "source_line": 1711,
-      "instruction": "Schrijf het ontbrekende Franse deel. Kies de ontkenning volgens de betekenis.",
+      "instruction": "Schrijf het ontbrekende Franse deel of de volledige antwoordzin. Kies de ontkenning volgens de betekenis.",
       "accepted_answers": [
-        "n’a plus de sœur à la maison"
+        "n’a plus de sœur à la maison",
+        "elle n’a plus de sœur à la maison",
+        "Non, elle n’a plus de sœur à la maison",
+        "Non elle n’a plus de sœur à la maison"
       ],
       "targets": [
         "uf1-item-000277"
@@ -7403,9 +7429,12 @@
       "scoring": "single",
       "prompt": "Ils mangent souvent des pommes ? (Nee, ze eten nooit appels.) → Non, ils ...",
       "source_line": 1712,
-      "instruction": "Schrijf het ontbrekende Franse deel. Kies de ontkenning volgens de betekenis.",
+      "instruction": "Schrijf het ontbrekende Franse deel of de volledige antwoordzin. Kies de ontkenning volgens de betekenis.",
       "accepted_answers": [
-        "ne mangent jamais de pommes"
+        "ne mangent jamais de pommes",
+        "ils ne mangent jamais de pommes",
+        "Non, ils ne mangent jamais de pommes",
+        "Non ils ne mangent jamais de pommes"
       ],
       "targets": [
         "uf1-item-000278"
@@ -7419,9 +7448,11 @@
       "scoring": "single",
       "prompt": "C’est un garçon paresseux ? (Nee, het is geen luie jongen.) → Non, ...",
       "source_line": 1713,
-      "instruction": "Schrijf het ontbrekende Franse deel. Kies de ontkenning volgens de betekenis.",
+      "instruction": "Schrijf het ontbrekende Franse deel of de volledige antwoordzin. Kies de ontkenning volgens de betekenis.",
       "accepted_answers": [
-        "ce n’est pas un garçon paresseux"
+        "ce n’est pas un garçon paresseux",
+        "Non, ce n’est pas un garçon paresseux",
+        "Non ce n’est pas un garçon paresseux"
       ],
       "targets": [
         "uf1-item-000276"
@@ -7433,7 +7464,7 @@
       "trajectory": "Trajet 2",
       "kind": "grammar",
       "scoring": "multi_gap",
-      "prompt": "Avant, Lucas habitait à Paris. Maintenant, il habite à Lille.\nLucas ___ habite ___ à Paris.",
+      "prompt": "Vroeger woonde Lucas in Parijs. Nu woont hij in Rijsel.\nLucas ___ habite ___ à Paris.",
       "gaps": [
         {
           "id": "gap-1",
@@ -7555,7 +7586,7 @@
       "scoring": "multi_gap",
       "prompt": "Je ___ parle ___ français.",
       "source_line": 1576,
-      "instruction": "Maak de zin ontkennend met ne ... pas",
+      "instruction": "Vul de twee ontbrekende ontkenningswoorden in: ne ... pas.",
       "gaps": [
         {
           "id": "gap-1",
@@ -7585,7 +7616,7 @@
       "scoring": "multi_gap",
       "prompt": "Tu ___ joues ___ au foot.",
       "source_line": 1577,
-      "instruction": "Maak de zin ontkennend met ne ... pas",
+      "instruction": "Vul de twee ontbrekende ontkenningswoorden in: ne ... pas.",
       "gaps": [
         {
           "id": "gap-1",
@@ -7615,7 +7646,7 @@
       "scoring": "multi_gap",
       "prompt": "Il ___ regarde ___ la télé.",
       "source_line": 1578,
-      "instruction": "Maak de zin ontkennend met ne ... pas",
+      "instruction": "Vul de twee ontbrekende ontkenningswoorden in: ne ... pas.",
       "gaps": [
         {
           "id": "gap-1",
@@ -7645,7 +7676,7 @@
       "scoring": "multi_gap",
       "prompt": "Elle ___ habite ___ à Paris.",
       "source_line": 1579,
-      "instruction": "Maak de zin ontkennend met ne ... pas",
+      "instruction": "Vul de twee ontbrekende ontkenningswoorden in: ne ... pas.",
       "gaps": [
         {
           "id": "gap-1",
@@ -7675,7 +7706,7 @@
       "scoring": "multi_gap",
       "prompt": "Nous ___ dormons ___ beaucoup.",
       "source_line": 1580,
-      "instruction": "Maak de zin ontkennend met ne ... pas",
+      "instruction": "Vul de twee ontbrekende ontkenningswoorden in: ne ... pas.",
       "gaps": [
         {
           "id": "gap-1",
@@ -7705,7 +7736,7 @@
       "scoring": "multi_gap",
       "prompt": "Vous ___ aimez ___ le café.",
       "source_line": 1581,
-      "instruction": "Maak de zin ontkennend met ne ... pas",
+      "instruction": "Vul de twee ontbrekende ontkenningswoorden in: ne ... pas.",
       "gaps": [
         {
           "id": "gap-1",
@@ -7735,7 +7766,7 @@
       "scoring": "multi_gap",
       "prompt": "Ils ___ sortent ___ ce soir.",
       "source_line": 1582,
-      "instruction": "Maak de zin ontkennend met ne ... pas",
+      "instruction": "Vul de twee ontbrekende ontkenningswoorden in: ne ... pas.",
       "gaps": [
         {
           "id": "gap-1",
@@ -7765,7 +7796,7 @@
       "scoring": "multi_gap",
       "prompt": "Emma ___ est ___ contente.",
       "source_line": 1583,
-      "instruction": "Maak de zin ontkennend met ne ... pas",
+      "instruction": "Vul de twee ontbrekende ontkenningswoorden in: ne ... pas.",
       "gaps": [
         {
           "id": "gap-1",
@@ -7829,7 +7860,8 @@
       "source_line": 1591,
       "instruction": "Maak de zin ontkennend met ne ... pas",
       "accepted_answers": [
-        "Il n’habite pas à Bruxelles."
+        "Il n’habite pas à Bruxelles.",
+        "Il n’habite pas Bruxelles."
       ],
       "targets": [
         "uf1-item-000276"
@@ -7891,7 +7923,7 @@
       "scoring": "multi_gap",
       "prompt": "J’habite encore à Paris. → Je ___ habite ___ à Paris.",
       "source_line": 1610,
-      "instruction": "Maak de zin ontkennend met ne ... plus",
+      "instruction": "Vul de twee ontbrekende ontkenningswoorden in: ne ... plus.",
       "gaps": [
         {
           "id": "gap-1",
@@ -7921,7 +7953,7 @@
       "scoring": "multi_gap",
       "prompt": "Tu joues encore au foot. → Tu ___ joues ___ au foot.",
       "source_line": 1611,
-      "instruction": "Maak de zin ontkennend met ne ... plus",
+      "instruction": "Vul de twee ontbrekende ontkenningswoorden in: ne ... plus.",
       "gaps": [
         {
           "id": "gap-1",
@@ -7951,7 +7983,7 @@
       "scoring": "multi_gap",
       "prompt": "Il sort encore le samedi. → Il ___ sort ___ le samedi.",
       "source_line": 1612,
-      "instruction": "Maak de zin ontkennend met ne ... plus",
+      "instruction": "Vul de twee ontbrekende ontkenningswoorden in: ne ... plus.",
       "gaps": [
         {
           "id": "gap-1",
@@ -7981,7 +8013,7 @@
       "scoring": "multi_gap",
       "prompt": "Emma est encore en première année. → Emma ___ est ___ en première année.",
       "source_line": 1613,
-      "instruction": "Maak de zin ontkennend met ne ... plus",
+      "instruction": "Vul de twee ontbrekende ontkenningswoorden in: ne ... plus.",
       "gaps": [
         {
           "id": "gap-1",
@@ -8011,7 +8043,7 @@
       "scoring": "multi_gap",
       "prompt": "Nous habitons encore ici. → Nous ___ habitons ___ ici.",
       "source_line": 1614,
-      "instruction": "Maak de zin ontkennend met ne ... plus",
+      "instruction": "Vul de twee ontbrekende ontkenningswoorden in: ne ... plus.",
       "gaps": [
         {
           "id": "gap-1",
@@ -8041,7 +8073,7 @@
       "scoring": "multi_gap",
       "prompt": "Ils habitent encore à Bruxelles. → Ils ___ habitent ___ à Bruxelles.",
       "source_line": 1615,
-      "instruction": "Maak de zin ontkennend met ne ... plus",
+      "instruction": "Vul de twee ontbrekende ontkenningswoorden in: ne ... plus.",
       "gaps": [
         {
           "id": "gap-1",
@@ -8071,9 +8103,14 @@
       "scoring": "single",
       "prompt": "— Tu habites encore à Liège ? — Non, ...",
       "source_line": 1620,
-      "instruction": "Maak de zin ontkennend met ne ... plus",
+      "instruction": "Schrijf de volledige antwoordzin of alleen het ontbrekende deel. Gebruik ne ... plus.",
       "accepted_answers": [
-        "Non, je n’habite plus à Liège."
+        "Non, je n’habite plus à Liège.",
+        "je n’habite plus à Liège.",
+        "Non je n’habite plus à Liège.",
+        "Non, je n’habite plus Liège.",
+        "je n’habite plus Liège.",
+        "Non je n’habite plus Liège."
       ],
       "targets": [
         "uf1-item-000277"
@@ -8087,9 +8124,11 @@
       "scoring": "single",
       "prompt": "— Tu joues encore au foot ? — Non, ...",
       "source_line": 1621,
-      "instruction": "Maak de zin ontkennend met ne ... plus",
+      "instruction": "Schrijf de volledige antwoordzin of alleen het ontbrekende deel. Gebruik ne ... plus.",
       "accepted_answers": [
-        "Non, je ne joue plus au foot."
+        "Non, je ne joue plus au foot.",
+        "je ne joue plus au foot.",
+        "Non je ne joue plus au foot."
       ],
       "targets": [
         "uf1-item-000277"
@@ -8103,9 +8142,11 @@
       "scoring": "single",
       "prompt": "— Elle sort encore avec ses amis ? — Non, ...",
       "source_line": 1622,
-      "instruction": "Maak de zin ontkennend met ne ... plus",
+      "instruction": "Schrijf de volledige antwoordzin of alleen het ontbrekende deel. Gebruik ne ... plus.",
       "accepted_answers": [
-        "Non, elle ne sort plus avec ses amis."
+        "Non, elle ne sort plus avec ses amis.",
+        "elle ne sort plus avec ses amis.",
+        "Non elle ne sort plus avec ses amis."
       ],
       "targets": [
         "uf1-item-000277"
