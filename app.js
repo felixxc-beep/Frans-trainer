@@ -1,5 +1,5 @@
 const DATA_URL = "./data/course.json?v=20261030-trajet2-reports-1";
-const VARIANT_DATA_URL = "./data/exercise-variants.json?v=20261127-negation-verbes-1";
+const VARIANT_DATA_URL = "./data/exercise-variants.json?v=20261127-negation-verbes-1-review-2";
 const STORAGE_KEY = "monParcoursProgressV1";
 const ACTIVE_SESSION_KEY = "monParcoursActiveSessionV1";
 const MASTERY_ATTEMPTS_KEY = "monParcoursMasteryAttemptsV1";
@@ -8,7 +8,7 @@ const ASSIGNMENTS_CACHE_KEY = "monParcoursAssignmentsCacheV1";
 const VERB_EVIDENCE_KEY = "monParcoursVerbEvidenceV1";
 const VERB_SERVER_CACHE_KEY = "monParcoursVerbServerCacheV1";
 const TASK_ROUNDS_KEY = "monParcoursTaskRoundsV1";
-const APP_VERSION = "20261127-negation-verbes-1-error-answers-1";
+const APP_VERSION = "20261127-negation-verbes-1-error-answers-1-review-2";
 const INACTIVITY_TIMEOUT_MS = 60000;
 const MAX_DYNAMIC_NUMBER_ALL = 101;
 const ACCENTS = ["é", "è", "ê", "ë", "à", "â", "ç", "ù", "û", "ô", "î", "ï"];
@@ -3243,26 +3243,53 @@ function sentenceCorrectionHint(rawAnswer, question, detailed) {
 // Specific first-error guidance for Trajet 2 negation: never give the full answer immediately.
 function trajet2NegationHint(question, rawAnswer, graded) {
   if (!question || !/^T2-GRAM-/.test(question.variantId || "")) return null;
+  if (graded && graded.correct) return null;
+  const article = /^T2-GRAM-ART-/.test(question.variantId);
+  const etre = /^T2-GRAM-ETRE-/.test(question.variantId);
+  const norm = function(value) {
+    return String(value == null ? "" : value).toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g," ").trim().replace(/[.!?]+$/,"");
+  };
   if (question.variantScoring === "multi_gap" && graded && graded.gapResults) {
-    const incorrect = graded.gapResults.map(function (gap,index) {
-      return gap.correct ? null : index;
-    }).filter(function (index) { return index !== null; });
-    if (!incorrect.length) return null;
-    const index = incorrect[0];
-    if (index === 0 && !/^T2-GRAM-ART-/.test(question.variantId))
-      return { fr:"Vérifie ne ou n’ devant le verbe conjugué.",
-        nl:"Controleer het eerste ontkenningswoord: vóór een klinker of stomme h schrijf je n’, anders ne." };
-    if (/^T2-GRAM-ART-/.test(question.variantId))
-      return { fr:"Compare l'article avant et après la négation. Un article défini reste le même.",
-        nl:"Vergelijk het lidwoord vóór en na de ontkenning. un/une/des wordt doorgaans de/d’; le/la/les blijft staan." };
-    return { fr:"Que veut dire la phrase : pas, plus ou jamais ?",
-      nl:"Controleer de betekenis: gaat het om niet (pas), niet meer (plus) of nooit (jamais)?" };
+    const index = graded.gapResults.findIndex(function(gap) { return !gap.correct; });
+    if (index < 0) return null;
+    if (article) {
+      if (index === 0) return {fr:"Vérifie l’article de la phrase affirmative.",
+        nl:"Controleer het lidwoord in de bevestigende zin (eerste invulvak). Kijk welk soort lidwoord gevraagd wordt."};
+      return {fr:"Vérifie l’article après la négation.",
+        nl:"Controleer het tweede lidwoord: un/une/des wordt doorgaans de/d’; le/la/les blijft staan."};
+    }
+    if (index === 0) return {fr:"Vérifie ne ou n’ devant le verbe conjugué.",
+      nl:"Controleer het eerste ontkenningswoord: vóór een klinker of stomme h schrijf je n’, anders ne."};
+    return {fr:"Que veut dire la phrase : pas, plus ou jamais ?",
+      nl:"Controleer het tweede ontkenningswoord: gaat het om niet (pas), niet meer (plus) of nooit (jamais)?"};
   }
-  if (/^T2-GRAM-(ART|ETRE)-/.test(question.variantId))
-    return { fr:"Regarde le verbe et l'article : après être, l'article ne change pas.",
-      nl:"Controleer het lidwoord: un/une/des wordt bij een gewone ontkenning de/d’, maar na être blijft het staan." };
-  return { fr:"Place ne/n’ avant le verbe conjugué et choisis pas, plus ou jamais selon le sens.",
-    nl:"Zet ne/n’ vóór het vervoegde werkwoord en kies pas, plus of jamais volgens de betekenis." };
+  const parse = function(value) {
+    return norm(value).match(/(?:^|\s)(ne\s+|n')([^\s]+)\s+(pas|plus|jamais)\b/);
+  };
+  const expected = (question.answers || []).map(parse).find(Boolean);
+  const actual = parse(rawAnswer);
+  if (!actual) {
+    const typed = norm(rawAnswer);
+    if (expected && new RegExp("\\b"+expected[3]+"\\b").test(typed)) {
+      return {fr:"Vérifie le premier mot de la négation et sa place.",
+        nl:"Je tweede ontkenningswoord lijkt juist. Controleer ne/n’ en zet het direct vóór het vervoegde werkwoord."};
+    }
+    return {fr:"Encadre le verbe conjugué avec les deux mots de la négation.",
+      nl:"Gebruik beide ontkenningswoorden: ne/n’ vóór het vervoegde werkwoord en pas, plus of jamais erna."};
+  }
+  if (expected && actual[3] !== expected[3]) return {fr:"Vérifie le sens de la négation.",
+    nl:"Je gebruikt een ontkenning, maar controleer de betekenis: niet, niet meer of nooit."};
+  if (expected && actual[2] !== expected[2]) return {fr:"Vérifie le verbe conjugué.",
+    nl:"Je hebt het juiste tweede ontkenningswoord gekozen. Controleer het werkwoord en de vervoeging."};
+  if (expected && actual[1].trim() !== expected[1].trim()) return {fr:"Vérifie ne ou n’ devant le verbe.",
+    nl:"Je tweede ontkenningswoord is juist. Controleer of je ne of n’ moet schrijven vóór het werkwoord."};
+  if (article || etre) return etre ?
+    {fr:"Avec être, garde l’article de la phrase affirmative.",
+      nl:"De ontkenning is juist opgebouwd. Na être blijft het lidwoord uit de bevestigende zin staan."} :
+    {fr:"Vérifie l’article après la négation.",
+      nl:"De ontkenning is juist opgebouwd. Controleer het lidwoord: un/une/des wordt doorgaans de/d’, maar le/la/les blijft staan."};
+  return {fr:"La négation est bien construite. Vérifie le reste de la phrase.",
+    nl:"De ontkenning is juist opgebouwd. Controleer de rest van je antwoord: kleine woorden, spelling en ontbrekende of overtollige woorden."};
 }
 
 function nearCorrectHint(rawAnswer, question) {
