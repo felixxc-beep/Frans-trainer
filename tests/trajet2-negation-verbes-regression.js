@@ -175,6 +175,22 @@ const cola=engine.compileVariant(variants.find(v=>v.id==="T2-GRAM-MIX-003"),cour
 assert.match(hint(cola,"Non, je n'aime pas de coca",engine.grade(cola,"Non, je n'aime pas de coca")).nl,/Na aimer/);
 assert.ok(app.includes('placeholder="Bijvoorbeeld: in mijn boek staat…"></textarea>'));
 
+// An old local task session can still contain the original spelling-only answer.
+const sisterVariant=variants.find(v=>v.id==="T2-GRAM-ART-001");
+const sister=engine.compileVariant(sisterVariant,course);
+const staleSister={...sister,answers:["Il n’a pas de sœur."],taskPoolKey:sisterVariant.id,taskPoolQuestion:true};
+const resumed={index:0,questions:[staleSister],attempt_count:3,task_pool_completed:[]};
+assert.equal(engine.grade(staleSister,"Il n'a pas de soeur.").correct,true);
+const refreshSaved=new Function("window","state","saved",app.slice(app.indexOf("function refreshSavedNegationQuestions("),app.indexOf("function restoreActiveSession("))+"\nrefreshSavedNegationQuestions(saved);");
+refreshSaved({MonParcoursExerciseVariants:engine},{variantBank:bank,data:course},resumed);
+assert.deepEqual(resumed.questions[0].answers,sister.answers);
+assert.equal(resumed.attempt_count,3);
+assert.equal(resumed.questions[0].taskPoolKey,sisterVariant.id);
+assert.equal(engine.grade(resumed.questions[0],"Il n'a pas de soeur.").correct,true);
+assert.equal(engine.grade(resumed.questions[0],"Il n'a pas une soeur.").correct,false);
+assert.match(home,/exercise-variants\.js\?v=20261127-negation-verbes-1-resume-4/);
+assert.match(home,/app\.js\?v=20261127-negation-verbes-1-error-answers-1-review-2-reports-3-resume-4/);
+
 const article=variants.find(v=>v.id==="T2-GRAM-ART-009");
 const articleQ=engine.compileVariant(article,course);
 const articleWrong=engine.grade(articleQ,["des","des"]);
