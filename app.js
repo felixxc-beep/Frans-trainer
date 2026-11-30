@@ -1,5 +1,5 @@
 const DATA_URL = "./data/course.json?v=20261030-trajet2-reports-1";
-const VARIANT_DATA_URL = "./data/exercise-variants.json?v=20261127-negation-verbes-1-review-2";
+const VARIANT_DATA_URL = "./data/exercise-variants.json?v=20261127-negation-verbes-1-review-2-reports-3";
 const STORAGE_KEY = "monParcoursProgressV1";
 const ACTIVE_SESSION_KEY = "monParcoursActiveSessionV1";
 const MASTERY_ATTEMPTS_KEY = "monParcoursMasteryAttemptsV1";
@@ -8,7 +8,7 @@ const ASSIGNMENTS_CACHE_KEY = "monParcoursAssignmentsCacheV1";
 const VERB_EVIDENCE_KEY = "monParcoursVerbEvidenceV1";
 const VERB_SERVER_CACHE_KEY = "monParcoursVerbServerCacheV1";
 const TASK_ROUNDS_KEY = "monParcoursTaskRoundsV1";
-const APP_VERSION = "20261127-negation-verbes-1-error-answers-1-review-2";
+const APP_VERSION = "20261127-negation-verbes-1-error-answers-1-review-2-reports-3";
 const INACTIVITY_TIMEOUT_MS = 60000;
 const MAX_DYNAMIC_NUMBER_ALL = 101;
 const ACCENTS = ["é", "è", "ê", "ë", "à", "â", "ç", "ù", "û", "ô", "î", "ï"];
@@ -2189,7 +2189,7 @@ function showFeedback(correct, messageFr, messageNl, allowNext, clearInput) {
   const tipHeading = !correct && inlinePhrase && visual && visual.question && visual.question.item && visual.question.item.type === "phrase" ?
     '<h2 class="phrase-feedback-title">⚠ ' + uiText("Regarde ton propre texte et la piste ci-dessous", "Kijk naar jouw zin en de aanwijzing hieronder") + '</h2>' : "";
   const ligatureNote = correct && state.session && state.session.visualAnswer &&
-    /\\bsoeur\\b/i.test(String(state.session.visualAnswer.answer || "")) &&
+    /\bsoeur\b/i.test(String(state.session.visualAnswer.answer || "")) &&
     (state.session.visualAnswer.question.answers || []).some(function (answer) { return /sœur/i.test(answer); }) ?
     '<p class="orthography-note">' + uiText("C’est juste ! En français, on écrit « sœur » avec œ.", "Juist! De correcte Franse schrijfwijze is « sœur » met œ.") + '</p>' : "";
   feedback.className = "feedback visible " + (correct ? "correct" : "wrong") +
@@ -2206,7 +2206,7 @@ function showFeedback(correct, messageFr, messageNl, allowNext, clearInput) {
         '<option value="ambiguous_question">' + uiText("La question est ambiguë", "De vraag is onduidelijk of dubbelzinnig") + '</option>' +
         '<option value="technical_problem">' + uiText("Il y a un problème technique", "Er is een technisch probleem") + '</option></select>' +
       '<label for="report-explanation">' + uiText("Explique en quelques mots ce qui ne va pas", "Leg kort uit waarom dit volgens jou een probleem is") + '</label>' +
-      '<textarea id="report-explanation" maxlength="250" rows="2" placeholder="' + uiText("Explique ton raisonnement…", "Bijvoorbeeld: in mijn boek staat…") + '"></textarea>' +
+      '<textarea id="report-explanation" maxlength="250" rows="2" placeholder="Bijvoorbeeld: in mijn boek staat…"></textarea>' +
       '<p id="report-validation" class="report-validation" role="status" aria-live="polite"></p>' +
       '<button class="text-button report-action" type="button" data-action="report-round-item">' + uiText("Envoyer ce problème", "Probleem melden") + '</button></details>' : '') +
     (allowNext ? '<button class="button ' + (!correct && state.session && state.session.assignment_round_number === 1 ? 'button-secondary' : 'button-primary') + '" type="button" data-action="next-question">' + uiText("Suivant", "Volgende") + '</button>' : "") + '</div>';
@@ -2247,7 +2247,7 @@ function reportRoundItem() {
   const reason = reasonField ? reasonField.value : "";
   const explanation = explanationField ? explanationField.value.trim() : "";
   if (!["correct_alternative", "ambiguous_question", "technical_problem"].includes(reason) ||
-      explanation.length < 12 || !/[a-zA-ZÀ-ÿ]{4}/.test(explanation)) {
+      explanation.length < 12 || !/[a-zA-ZÀ-ÿ]{4}/.test(explanation) || /<\/?span\b|Explique ton raisonnement|Bijvoorbeeld: in mijn boek staat…/i.test(explanation)) {
     if (validation) validation.textContent = "Kies een reden en leg in minstens 12 tekens uit wat er verkeerd is. Vergelijk eerst met je boek.";
     if (!reason && reasonField && typeof reasonField.focus === "function") reasonField.focus();
     else if (explanationField && typeof explanationField.focus === "function") explanationField.focus();
@@ -3283,6 +3283,9 @@ function trajet2NegationHint(question, rawAnswer, graded) {
     nl:"Je hebt het juiste tweede ontkenningswoord gekozen. Controleer het werkwoord en de vervoeging."};
   if (expected && actual[1].trim() !== expected[1].trim()) return {fr:"Vérifie ne ou n’ devant le verbe.",
     nl:"Je tweede ontkenningswoord is juist. Controleer of je ne of n’ moet schrijven vóór het werkwoord."};
+  if (question.variantId === "T2-GRAM-MIX-003" && /\b(?:de|du)\s+(?:coca|cola)\b/.test(norm(rawAnswer)))
+    return {fr:"Après aimer, garde l’article défini, même dans une phrase négative.",
+      nl:"Je ontkenning is juist. Na aimer blijft het bepaald lidwoord le/la/les staan, ook in een ontkennende zin. Gebruik hier niet de of du."};
   if (article || etre) return etre ?
     {fr:"Avec être, garde l’article de la phrase affirmative.",
       nl:"De ontkenning is juist opgebouwd. Na être blijft het lidwoord uit de bevestigende zin staan."} :
