@@ -8,7 +8,7 @@ const ASSIGNMENTS_CACHE_KEY = "monParcoursAssignmentsCacheV1";
 const VERB_EVIDENCE_KEY = "monParcoursVerbEvidenceV1";
 const VERB_SERVER_CACHE_KEY = "monParcoursVerbServerCacheV1";
 const TASK_ROUNDS_KEY = "monParcoursTaskRoundsV1";
-const APP_VERSION = "20261127-negation-verbes-1-error-answers-1-review-2-reports-3";
+const APP_VERSION = "20261127-negation-verbes-1-error-answers-1-review-2-reports-3-resume-4";
 const INACTIVITY_TIMEOUT_MS = 60000;
 const MAX_DYNAMIC_NUMBER_ALL = 101;
 const ACCENTS = ["é", "è", "ê", "ë", "à", "â", "ç", "ù", "û", "ô", "î", "ï"];
@@ -1821,6 +1821,28 @@ function clearActiveSession() {
   localStorage.removeItem(ACTIVE_SESSION_KEY);
 }
 
+// Keep resumed Trajet 2 grammar questions current without resetting attempts or round progress.
+function refreshSavedNegationQuestions(saved) {
+  const engine = window.MonParcoursExerciseVariants;
+  if (!engine || !state.variantBank || !state.data) return;
+  const variants = new Map((state.variantBank.variants || []).filter(function (v) {
+    return /^T2-GRAM-/.test(v.id);
+  }).map(function (v) { return [v.id,v]; }));
+  for (let i = Math.max(0,Number(saved.index)||0); i < saved.questions.length; i++) {
+    const old = saved.questions[i];
+    const variant = old && variants.get(old.variantId);
+    if (!variant) continue;
+    const fresh = engine.compileVariant(variant,state.data);
+    // Do not change the identity, scoring mode or mastery targets of an active task.
+    if (fresh.variantScoring !== old.variantScoring || fresh.stableItemId !== old.stableItemId ||
+        JSON.stringify(fresh.stableItemIds) !== JSON.stringify(old.stableItemIds)) continue;
+    saved.questions[i] = Object.assign({},old,{
+      prompt:fresh.prompt, instruction:fresh.instruction, context:fresh.context,
+      answers:fresh.answers, gaps:fresh.gaps
+    });
+  }
+}
+
 function restoreActiveSession() {
   let saved;
   try {
@@ -1835,6 +1857,7 @@ function restoreActiveSession() {
     if (saved && saved.identity_subject && saved.identity_subject !== identity.subject) clearActiveSession();
     return false;
   }
+  refreshSavedNegationQuestions(saved);
   saved.active_duration_seconds = Math.max(0, Math.floor(Number(saved.active_duration_seconds || 0)));
   saved.activeTimeMs = saved.active_duration_seconds * 1000;
   saved.activeClockStartedAt = monotonicNow();
