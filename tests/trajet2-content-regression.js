@@ -119,7 +119,7 @@ assert.match(home,/exercise-policy\.js\?v=20261127-negation-verbes-1/);
 assert.match(teacherHtml,/teacher\.js\?v=20261127-negation-verbes-1/);
 assert.match(teacherHtml,/exercise-policy\.js\?v=20261127-negation-verbes-1/);
 assert.match(source,/const DATA_URL = ".+20261030-trajet2-reports-1"/);
-assert.match(source,/const VARIANT_DATA_URL = ".+20261127-negation-verbes-1-review-2-reports-3"/);
+assert.match(source,/const VARIANT_DATA_URL = ".+20261127-negation-verbes-1-review-2-reports-3-check-5"/);
 assert.match(teacher,/exercise-variants\.json\?v=20261127-negation-verbes-1/);
 assert.match(source,/number-goal-note/);
 console.log("TRAJET 2 CONTENT + TASK OPTIONS OK: 148 goals, 37 new variants, 18 family examples, 21 recognition questions.");
