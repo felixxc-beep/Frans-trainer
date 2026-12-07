@@ -657,7 +657,9 @@
     const rows = [];
     let from = 0;
     while (true) {
-      const result = await client.from(table).select(columns).range(from, from + PAGE_SIZE - 1);
+      let query = client.from(table).select(columns);
+      if (columns.split(",").includes("id")) query = query.order("id", { ascending: true });
+      const result = await query.range(from, from + PAGE_SIZE - 1);
       if (result.error) throw result.error;
       const page = asArray(result.data);
       Array.prototype.push.apply(rows, page);
@@ -738,8 +740,8 @@
     }
   }
 
-  async function ensureAnalyticsData() {
-    if (state.analyticsLoaded) return true;
+  async function ensureAnalyticsData(forceReload) {
+    if (state.analyticsLoaded && !forceReload) return true;
     const dataset = await loadRlsDataset(state.client);
     if (!state.user) return false;
     state.raw = dataset;
@@ -751,7 +753,7 @@
   async function openClassDetail(id) {
     state.route = { view: "class", classId: id, studentId: null };
     document.querySelector("#dashboardContent").innerHTML = '<section class="loading-state"><span class="loader" aria-hidden="true"></span><p>Klasdetails worden geladen…</p></section>';
-    try { if (await ensureAnalyticsData()) renderCurrent(); }
+    try { if (await ensureAnalyticsData(true)) renderCurrent(); }
     catch (error) { document.querySelector("#dashboardContent").innerHTML = '<div class="error-state">Klasdetails konden niet worden geladen. Probeer opnieuw.</div>'; }
   }
 
@@ -761,7 +763,7 @@
     state.route = { view: "student", classId: student.class_id, studentId: id };
     document.querySelector("#dashboardContent").innerHTML = '<section class="loading-state"><span class="loader" aria-hidden="true"></span><p>Leerlingdetails worden geladen…</p></section>';
     try {
-      await ensureAnalyticsData();
+      await ensureAnalyticsData(true);
       const detail = await loadStudentDetailExtras(state.client, state.filters, student);
       const classRows = detail.classRows;
       classRows.forEach(function (row) { if (row.current_mastery_percentage != null) state.monitor.masteryByStudent[row.student_id] = Number(row.current_mastery_percentage); });
@@ -2806,7 +2808,7 @@
       const task = state.tasks.list.find(function (row) { return row.id === state.tasks.selectedId; });
       if (!task) return;
       try {
-        await ensureAnalyticsData();
+        await ensureAnalyticsData(true);
         const rows = taskErrorAnalysisRows(task, state.raw, state.courseIndex);
         downloadCsv("foutenanalyse-" + safeFilename(task.title) + ".csv",
           ["Taak", "Onderdeel", "Oefening / prompt", "Correct antwoord", "Leerdoel-ID", "Variant", "Pogingen", "Foute pogingen", "Foutpercentage", "Leerlingen geprobeerd", "Leerlingen met fout", "Ronde(s)", "Leerlingen met fouten (aantal)", "Meest getroffen leerling", "Foute antwoorden van leerlingen (aantal)", "Foute pogingen zonder bewaard antwoord"],
@@ -3105,8 +3107,11 @@
       if (!state.user) return;
       if (state.route.view === "management") openManagement(true);
       else if (state.route.view === "teachers") openTeachers(true);
+      else if (state.route.view === "task-detail" && state.tasks.selectedId) openTaskDetail(state.tasks.selectedId);
       else if (state.route.view.indexOf("task") === 0) openTasks(true);
-      else if (state.route.view === "dashboard") refreshMonitor(true);
+      else if (state.route.view === "dashboard" || state.route.view === "classes") { state.analyticsLoaded = false; refreshMonitor(true); }
+      else if (state.route.view === "class") openClassDetail(state.route.classId);
+      else if (state.route.view === "student") openStudentDetail(state.route.studentId);
       else showDashboardForSession({ user: state.user }, true);
     });
     document.querySelector("#filterBar").addEventListener("change", handleFilters);
