@@ -3,6 +3,9 @@
 
   const QUEUE_KEY = "monParcoursSyncQueueV1";
   let flushing = false;
+  let retryTimer = null;
+  let retryDelay = 2000;
+  let scheduled = false;
 
   function createId() {
     if (window.crypto && typeof window.crypto.randomUUID === "function") return window.crypto.randomUUID();
@@ -42,6 +45,7 @@
     if (existingIndex >= 0) queue[existingIndex] = entry;
     else queue.push(entry);
     saveQueue(queue);
+    notifyStatus();
     scheduleFlush();
     return true;
   }
@@ -55,6 +59,7 @@
       identity_subject: snapshot.identity_subject, report: snapshot.report,
       revision: createId(), retry_count: 0, queued_at: new Date().toISOString() });
     saveQueue(queue);
+    notifyStatus();
     scheduleFlush();
     return true;
   }
@@ -77,14 +82,13 @@
     let sent = 0;
     let newerRevisionPending = false;
     let failed = false;
-    let curatedUnsupported = false;
+    const blockedAssignments = new Set();
     try {
-      const candidates = readQueue().filter(function (entry) { return canSyncEntry(entry, identity); })
-        .sort(function (left, right) {
-          const curated = function (entry) { return entry.session && /^curated-/.test(entry.session.exercise_key || ""); };
-          return Number(curated(left)) - Number(curated(right));
-        });
+      const candidates = readQueue().filter(function (entry) { return canSyncEntry(entry, identity); });
       for (const candidate of candidates) {
+        // Preserve the order of related rounds/reports, but a broken task must not block other tasks.
+        const assignment = candidate.kind === "item_report" ? candidate.report && candidate.report.assignment_id : candidate.session && candidate.session.assignment_id;
+        if (assignment && blockedAssignments.has(assignment)) continue;
         try {
           if (candidate.kind === "item_report") {
             await window.MonParcoursSupabase.rpc("report_assignment_item", {
@@ -123,9 +127,8 @@
           } else if (match >= 0) newerRevisionPending = true;
           sent += 1;
         } catch (error) {
-          if (/^curated-/.test(candidate.session && candidate.session.exercise_key || "") &&
-              /curated_sync_version|Curated sync migration/i.test(String(error && error.message || error)))
-            curatedUnsupported = true;
+          if (assignment) blockedAssignments.add(assignment);
+          console.warn("Mon Parcours: synchronization retained for retry", error && error.code || "sync_error");
           const latest = readQueue();
           const index = latest.findIndex(function (entry) { return sameEntry(candidate, entry); });
           if (index >= 0 && latest[index].revision === candidate.revision) {
@@ -134,7 +137,6 @@
             saveQueue(latest);
           }
           failed = true;
-          break;
         }
       }
     } finally {
@@ -143,12 +145,41 @@
     if (sent && window.dispatchEvent && typeof window.CustomEvent === "function") {
       window.dispatchEvent(new CustomEvent("monparcours:sync-complete", { detail: { sent: sent } }));
     }
-    if (!curatedUnsupported && (newerRevisionPending || !failed && sent && readQueue().some(function (entry) { return canSyncEntry(entry, identity); }))) scheduleFlush();
+    notifyStatus();
+    const pending = readQueue().some(function (entry) { return canSyncEntry(entry, identity); });
+    if (pending && failed) scheduleRetry();
+    else {
+      retryDelay = 2000;
+      if (pending && (newerRevisionPending || sent)) scheduleFlush();
+    }
     return { sent: sent, pending: readQueue().length };
   }
 
+  function notifyStatus() {
+    if (window.dispatchEvent && typeof window.CustomEvent === "function")
+      window.dispatchEvent(new window.CustomEvent("monparcours:sync-status", { detail: getStatus() }));
+  }
+
+  function scheduleRetry() {
+    if (retryTimer !== null) return;
+    retryTimer = setTimeout(function () {
+      retryTimer = null;
+      scheduleFlush();
+    }, retryDelay);
+    retryDelay = Math.min(60000,retryDelay*2);
+  }
+
   function scheduleFlush() {
-    setTimeout(function () { flush(); }, 0);
+    if (scheduled) return;
+    scheduled = true;
+    setTimeout(function () {
+      scheduled = false;
+      flush().catch(function (error) {
+        console.warn("Mon Parcours: synchronization retry", error && error.code || "sync_error");
+        notifyStatus();
+        scheduleRetry();
+      });
+    }, 0);
   }
 
   function getStatus() {
@@ -162,7 +193,13 @@
     };
   }
 
-  if (window.addEventListener) window.addEventListener("online", scheduleFlush);
+  if (window.addEventListener) {
+    window.addEventListener("online", scheduleFlush);
+    window.addEventListener("focus", scheduleFlush);
+  }
+  if (typeof document !== "undefined" && document.addEventListener) document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible") scheduleFlush();
+  });
 
   window.MonParcoursSync = Object.freeze({
     enqueueSession: enqueueSession,
