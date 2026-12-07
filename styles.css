@@ -319,6 +319,8 @@ dialog::backdrop { background: rgba(10,29,23,.45); backdrop-filter: blur(4px); }
 .accent-row button:hover { border-color: var(--forest-2); }
 .input-help { margin: .65rem 0 1rem; color: var(--muted); font-size: .84rem; }
 .submit-button { width: 100%; }
+.submit-button[hidden] { display: none !important; }
+.submit-button:disabled { cursor: not-allowed; opacity: .65; }
 .feedback { display: none; margin-top: 1rem; padding: 1rem; border-radius: 16px; }
 .feedback.visible { display: flex; align-items: flex-start; gap: .8rem; }
 .feedback.correct { background: #e4f5e9; color: #145b2b; }
