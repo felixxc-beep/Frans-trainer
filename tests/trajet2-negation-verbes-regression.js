@@ -191,6 +191,20 @@ assert.equal(engine.grade(resumed.questions[0],"Il n'a pas une soeur.").correct,
 assert.match(home,/exercise-variants\.js\?v=20261127-negation-verbes-1-resume-4/);
 assert.match(home,/app\.js\?v=20261127-negation-verbes-1-error-answers-1-review-2-reports-3-resume-4/);
 
+// Check elision for all two-gap negation exercises (not article contrasts).
+for (const v of variants.filter(v=>v.scoring==="multi_gap"&&!v.id.includes("-ART-"))) {
+  const match=v.prompt.match(/___\s+([\p{L}]+)\s+___/u);
+  assert.ok(match,v.id);
+  const elision=/^[aeiouyàâéèêëîïôùûüœh]/i.test(match[1]);
+  assert.equal(v.gaps[0].accepted_answers[0],elision?"n’":"ne",v.id);
+}
+const habitons=engine.compileVariant(variants.find(v=>v.id==="T2-GRAM-PLUS-005"),course);
+assert.equal(engine.grade(habitons,["n'","plus"]).correct,true);
+assert.equal(engine.grade(habitons,["ne","plus"]).correct,false);
+assert.ok(app.includes('!currentRoundItemState(session, question)'));
+assert.ok(app.includes('if (!question || !submit || submit.hidden || submit.disabled) return;'));
+assert.ok(app.includes('console.error("Answer check failed", error)'));
+
 const article=variants.find(v=>v.id==="T2-GRAM-ART-009");
 const articleQ=engine.compileVariant(article,course);
 const articleWrong=engine.grade(articleQ,["des","des"]);
