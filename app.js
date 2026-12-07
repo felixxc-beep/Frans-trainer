@@ -8,7 +8,7 @@ const ASSIGNMENTS_CACHE_KEY = "monParcoursAssignmentsCacheV1";
 const VERB_EVIDENCE_KEY = "monParcoursVerbEvidenceV1";
 const VERB_SERVER_CACHE_KEY = "monParcoursVerbServerCacheV1";
 const TASK_ROUNDS_KEY = "monParcoursTaskRoundsV1";
-const APP_VERSION = "20261127-negation-verbes-1-error-answers-1-review-2-reports-3-resume-4-check-5";
+const APP_VERSION = "20261127-negation-verbes-1-error-answers-1-review-2-reports-3-resume-4-check-5-sync-6";
 const INACTIVITY_TIMEOUT_MS = 60000;
 const MAX_DYNAMIC_NUMBER_ALL = 101;
 const ACCENTS = ["é", "è", "ê", "ë", "à", "â", "ç", "ù", "û", "ô", "î", "ï"];
@@ -91,6 +91,7 @@ if (window.addEventListener) window.addEventListener("pagehide", handlePageHide)
 if (window.addEventListener) window.addEventListener("focus", function () {
   if (["home", "assignments", "assignment-detail"].includes(state.view)) refreshStudentAssignments();
 });
+if (window.addEventListener) window.addEventListener("monparcours:sync-status", renderSyncStatus);
 if (window.addEventListener) window.addEventListener("monparcours:sync-complete", function () {
   refreshMasteryFromServer();
   refreshVerbEvidenceFromServer();
@@ -118,6 +119,7 @@ function handleClick(event) {
   const action = control.dataset.action;
   if (state.session && control.closest(".practice-shell")) markPracticeActivity();
 
+  if (action === "retry-sync" && window.MonParcoursSync) { window.MonParcoursSync.scheduleFlush(); return; }
   if (action === "home") {
     leaveSessionUnfinished();
     state.activeAssignmentId = null;
@@ -297,6 +299,18 @@ function updateIdentityUi() {
     : escapeHtml(identity.displayName + " · " + identity.className) + (identity.provider === "school_code" ? uiText("Mode dépannage", "Herstelmodus") : "");
   const switchButton = document.querySelector("#switch-student-button");
   if (switchButton) switchButton.hidden = identity.provider === "local";
+  renderSyncStatus();
+}
+
+function renderSyncStatus() {
+  const button = document.querySelector("#sync-status-button");
+  if (!button || !window.MonParcoursSync) return;
+  const identity = currentStudentIdentity();
+  const status = window.MonParcoursSync.getStatus();
+  button.hidden = !identity.verified;
+  if (button.hidden) return;
+  button.textContent = status.pending ? "Nog te verzenden: " + status.pending + " · opnieuw proberen" : "Geen wachtende verzendingen";
+  button.disabled = !status.pending;
 }
 
 function setIdentityMethod(method) {
