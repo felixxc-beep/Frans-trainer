@@ -429,7 +429,7 @@
         ? masteryCache && masteryCache[row.student_id] : Number(row.current_mastery_percentage);
       return {
         student: { id: row.student_id, class_id: row.class_id, display_name: row.display_name },
-        status: row.is_active === false ? "Inactief" : recent && row.recent_open_session ? "Bezig" : exercisesMade ? "Geoefend" : "Nog niet gestart",
+        status: row.is_active === false ? "Inactief" : recent && row.recent_open_session ? "Bezig" : exercisesMade || Number(row.attempt_count || 0)>0 ? "Geoefend" : "Nog niet gestart",
         exercisesMade: exercisesMade,
         attempts: Number(row.attempt_count || 0),
         activeDurationSeconds: Number(row.active_seconds || 0),
@@ -1823,13 +1823,17 @@
     const statusFor = function (row) {
       if (row.completed_at) return "completed";
       if (task.due_at && new Date(task.due_at) < new Date()) return "late";
-      return task.completion_strategy === "rounds" ? row.round_progress ? "in_progress" : "not_started" :
-        Number(row.progress && row.progress.practiced || 0) ? "in_progress" : "not_started";
+      return (Number(row.round_progress && row.round_progress.round_number || 0)>0 || Number(row.progress && row.progress.practiced || 0)>0 || Boolean(row.progress && row.progress.last_activity) || Number(row.active_task_time || 0)>0) ? "in_progress" : "not_started";
     };
     const statuses = { completed: "Afgerond", late: "Te laat", in_progress: "Bezig", not_started: "Niet gestart" };
     const filteredRows = state.tasks.filter === "all" ? rows : rows.filter(function (row) { return statusFor(row) === state.tasks.filter; });
     const completedCount = rows.filter(function (row) { return row.completed_at; }).length;
-    const startedCount = rows.filter(function (row) { return !row.completed_at && statusFor(row) === "in_progress"; }).length;
+    // A missed deadline must not make previously recorded activity disappear from the summary.
+    const startedCount = rows.filter(function (row) {
+      return !row.completed_at && (Number(row.round_progress && row.round_progress.round_number || 0)>0 ||
+        Number(row.progress && row.progress.practiced || 0)>0 ||
+        Boolean(row.progress && row.progress.last_activity) || Number(row.active_task_time || 0)>0);
+    }).length;
     const averageMastery = rows.length ? Math.round(rows.reduce(function (total, row) { return total + Number(row.progress && row.progress.mastery_level || 0); }, 0) / rows.length) : 0;
     const verbTask = task.mastery_strategy && task.mastery_strategy !== "item_mastery";
     const reports = asArray(state.tasks.reports);
