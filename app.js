@@ -1,5 +1,5 @@
 const DATA_URL = "./data/course.json?v=20261030-trajet2-reports-1";
-const VARIANT_DATA_URL = "./data/exercise-variants.json?v=20261127-negation-verbes-1-review-2-reports-3";
+const VARIANT_DATA_URL = "./data/exercise-variants.json?v=20261127-negation-verbes-1-review-2-reports-3-check-5";
 const STORAGE_KEY = "monParcoursProgressV1";
 const ACTIVE_SESSION_KEY = "monParcoursActiveSessionV1";
 const MASTERY_ATTEMPTS_KEY = "monParcoursMasteryAttemptsV1";
@@ -8,7 +8,7 @@ const ASSIGNMENTS_CACHE_KEY = "monParcoursAssignmentsCacheV1";
 const VERB_EVIDENCE_KEY = "monParcoursVerbEvidenceV1";
 const VERB_SERVER_CACHE_KEY = "monParcoursVerbServerCacheV1";
 const TASK_ROUNDS_KEY = "monParcoursTaskRoundsV1";
-const APP_VERSION = "20261127-negation-verbes-1-error-answers-1-review-2-reports-3-resume-4";
+const APP_VERSION = "20261127-negation-verbes-1-error-answers-1-review-2-reports-3-resume-4-check-5";
 const INACTIVITY_TIMEOUT_MS = 60000;
 const MAX_DYNAMIC_NUMBER_ALL = 101;
 const ACCENTS = ["é", "è", "ê", "ë", "à", "â", "ç", "ù", "û", "ô", "î", "ï"];
@@ -237,12 +237,44 @@ function handleSubmit(event) {
   }
   if (event.target.id === "answer-form") {
     event.preventDefault();
-    const question = state.session && state.session.questions[state.session.index];
+    const session = state.session;
+    const question = session && session.questions[session.index];
+    const submit = event.target.querySelector(".submit-button");
+    if (!question || !submit || submit.hidden || submit.disabled) return;
     const formData = new FormData(event.target);
-    submitAnswer(question && question.variantScoring === "multi_gap"
+    const rawAnswer = question.variantScoring === "multi_gap"
       ? question.gaps.map(function (_, index) { return formData.get("gap-" + index) || ""; })
-      : formData.get("answer") || "");
+      : formData.get("answer") || "";
+    const hasAnswer = Array.isArray(rawAnswer) ? rawAnswer.some(function (value) { return String(value).trim(); }) : String(rawAnswer).trim();
+    if (!hasAnswer) {
+      showAnswerCheckNotice("Écris d’abord une réponse.", "Vul eerst een antwoord in.");
+      focusAnswer();
+      return;
+    }
+    // A resumed task may be rendered before its round data is available.
+    // Do not register an attempt until the corresponding round is ready.
+    if (session.assignment_round_number && !currentRoundItemState(session, question)) {
+      showAnswerCheckNotice("Le devoir n’est pas encore chargé. Réessaie dans un instant.", "De taak is nog niet geladen. Probeer straks opnieuw; je antwoord blijft staan.");
+      refreshStudentAssignments();
+      return;
+    }
+    try {
+      submitAnswer(rawAnswer);
+    } catch (error) {
+      console.error("Answer check failed", error);
+      // A failure may occur after an attempt was recorded. Do not silently repeat it.
+      submit.disabled = true;
+      showAnswerCheckNotice("La vérification a été interrompue. Recharge la page (Ctrl+F5).", "Het controleren is onderbroken. Vernieuw de pagina (Ctrl+F5).");
+    }
   }
+}
+
+function showAnswerCheckNotice(fr, nl) {
+  const feedback = document.querySelector("#feedback");
+  if (!feedback) return;
+  const inline = feedback.className.includes("feedback-inline");
+  feedback.className = "feedback visible wrong" + (inline ? " feedback-inline" : "");
+  feedback.innerHTML = '<div class="feedback-body"><p class="feedback-main-message">' + uiText(fr,nl) + '</p></div>';
 }
 
 function currentStudentIdentity() {
